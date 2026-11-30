@@ -161,10 +161,10 @@ sequenceDiagram
   loop each planned page (≤ 8)
     E->>V: read current page (if any)
     E->>M: write/merge page with [[links]]
-    E->>V: write page; code adds Sources links, merges sources/topics
+    E->>V: write page#59; code adds Sources links, merges sources/topics
   end
   E->>M: write source summary page
-  E->>V: rebuild topic hub, index.md; append log.md
+  E->>V: rebuild topic hub, index.md#59; append log.md
 ```
 
 ## 4. Web clipper
