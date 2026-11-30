@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clip to WiseWiki</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%224%22 fill=%22%237c5cff%22/%3E%3C/svg%3E">
+<style>
+:root{--bg:#1e1e1e;--bg2:#262626;--bg3:#2f2f2f;--line:#3a3a3a;--text:#dcddde;--muted:#999;--accent:#a78bfa;--accent2:#7c5cff;--ok:#34d399;--err:#ef4444;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+body.light{--bg:#fff;--bg2:#f6f6f7;--bg3:#ececee;--line:#e0e0e3;--text:#222;--muted:#666;--accent:#7c3aed;--accent2:#6d28d9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 var(--font)}
+header{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg2);font-weight:650}
+header .logo{width:16px;height:16px;border-radius:4px;background:linear-gradient(135deg,var(--accent),#22d3ee)}
+header .st{margin-left:auto;font-weight:400;color:var(--muted);font-size:12.5px}
+main{padding:14px 16px 90px;display:flex;flex-direction:column;gap:11px}
+label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.6px}
+input,textarea,select{font:inherit;font-size:14px;text-transform:none;letter-spacing:0;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;outline:none;width:100%}
+input:focus,textarea:focus{border-color:var(--accent)}
+textarea#md{font:12.5px/1.55 var(--mono);min-height:260px;resize:vertical}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.chk{flex-direction:row;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:14px;color:var(--text)}
+.chk input{width:auto}
+.seg{display:flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;width:max-content}
+.seg button{border:0;border-radius:0;background:transparent;padding:5px 12px;color:var(--muted);cursor:pointer;font:inherit}
+.seg button.on{background:var(--bg3);color:var(--accent)}
+.meta{color:var(--muted);font-size:12.5px;word-break:break-all}
+footer{position:fixed;bottom:0;left:0;right:0;padding:12px 16px;border-top:1px solid var(--line);background:var(--bg2);display:flex;gap:10px;align-items:center}
+button.btn{font:inherit;color:var(--text);background:var(--bg3);border:1px solid var(--line);border-radius:6px;padding:7px 14px;cursor:pointer}
+button.primary{background:var(--accent2);border-color:var(--accent2);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+.log{font:12px/1.5 var(--mono);background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:10px;white-space:pre-wrap;max-height:220px;overflow:auto;color:var(--muted);display:none}
+.note{border:1px dashed var(--line);border-radius:8px;padding:9px 12px;color:var(--muted);font-size:13px}
+.note b{color:var(--text)}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header><span class="logo"></span>Clip to WiseWiki <span class="st" id="st">waiting for page…</span></header>
+<main>
+  <div class="note" id="fallback" style="display:none"></div>
+  <label>Title <input id="title"></label>
+  <label>URL <input id="url" placeholder="https://…"></label>
+  <div class="row">
+    <label>Notebook <select id="nb"><option value="">(the open notebook)</option></select></label>
+    <label>Topic <input id="topic" list="topics" placeholder="e.g. Machine Learning"></label>
+  </div>
+  <div class="row">
+    <label>Tags <input id="tags" placeholder="comma, separated"></label>
+  </div>
+  <datalist id="topics"></datalist>
+  <div class="meta" id="sitehint" style="margin-top:-6px"></div>
+  <label>Your notes (optional) <textarea id="notes" rows="2" placeholder="Why you're saving this; what to focus on"></textarea></label>
+  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+    <div class="seg" id="scope"><button data-s="page" class="on">Full page</button><button data-s="selection">Selection</button></div>
+    <span class="meta" id="stats"></span>
+  </div>
+  <label>Content (markdown, editable) <textarea id="md" spellcheck="false"></textarea></label>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <label class="chk" style="flex:1"><input type="checkbox" id="ingest" checked> Add to the knowledge base now (the LLM writes and links wiki pages)</label>
+    <select id="prov" style="width:auto"><option value="">Default routing</option></select>
+  </div>
+  <div class="log" id="log"></div>
+</main>
+<footer>
+  <button class="btn" id="fetch" title="Let the server download the URL instead (no login/JS content)">Fetch URL instead</button>
+  <span style="flex:1"></span>
+  <button class="btn" onclick="window.close()">Cancel</button>
+  <button class="btn primary" id="save">Save clip</button>
+</footer>
+<script>
+try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith("llmwiki-") && localStorage.getItem("wisewiki-" + k.slice(8)) === null) localStorage.setItem("wisewiki-" + k.slice(8), localStorage.getItem(k)); } } catch (e) {}   // settings saved before the rename (v0.22)
+
+"use strict";
+const $ = s => document.querySelector(s);
+try { if (localStorage.getItem("wisewiki-theme") === "light") document.body.classList.add("light"); } catch (e) {}
+const qp = new URLSearchParams(location.search);
+$("#url").value = qp.get("url") || "";
+$("#title").value = qp.get("title") || "";
+try { $("#topic").value = localStorage.getItem("wisewiki-last-topic") || ""; } catch (e) {}
+const escH = x => String(x ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+fetch("/api/status").then(r => r.json()).then(st => {
+  const prof = st.profile || "custom";
+  $("#prov").innerHTML = `<option value="">Current mode (${escH(prof)})</option>` + ["local", "auto", "hybrid", "cloud"].filter(p => p !== prof).map(p => `<option value="${p}">${p} mode</option>`).join("") +
+    (st.providers || []).filter(p => p.name !== "local").map(p => `<option value="${escH(p.name)}" ${p.cloud && !p.key ? "disabled" : ""}>${escH(p.name)} · ${escH(p.model)}${p.cloud && !p.key ? " (no API key)" : ""}</option>`).join("");
+}).catch(() => {});
+// ── where this clip goes: a notebook and a topic, remembered per website
+const SITE = {key: "", rules: {}};
+try { SITE.rules = JSON.parse(localStorage.getItem("wisewiki-clip-sites") || "{}"); } catch (e) {}
+function loadTopics(){
+  const nb = $("#nb").value;
+  fetch("/api/topics" + (nb ? "?notebook=" + encodeURIComponent(nb) : "")).then(r => r.json())
+    .then(t => { $("#topics").innerHTML = Object.keys(t).map(x => `<option value="${x.replace(/"/g, "&quot;")}">`).join(""); }).catch(() => {});
+}
+fetch("/api/notebooks").then(r => r.json()).then(d => {
+  if (!d.enabled) { $("#nb").parentElement.style.display = "none"; return; }
+  const live = d.notebooks.filter(n => !n.archived);
+  $("#nb").innerHTML = live.map(n => `<option value="${n.slug}" ${n.active ? "selected" : ""}>${n.name.replace(/</g, "&lt;")}${n.active ? " (open)" : ""}</option>`).join("");
+  let last = ""; try { last = localStorage.getItem("wisewiki-last-notebook") || ""; } catch (e) {}
+  if (last && live.some(n => n.slug === last)) $("#nb").value = last;
+  applySite();
+  loadTopics();
+}).catch(() => loadTopics());
+$("#nb").onchange = () => { loadTopics(); $("#sitehint").textContent = ""; };
+function applySite(){
+  let host = ""; try { host = new URL($("#url").value).hostname.replace(/^www\./, ""); } catch (e) { return; }
+  SITE.key = host;
+  const r = SITE.rules[host];
+  if (!r) return;
+  if (r.notebook && [...$("#nb").options].some(o => o.value === r.notebook)) $("#nb").value = r.notebook;
+  if (r.topic !== undefined) $("#topic").value = r.topic;
+  $("#sitehint").textContent = `Last clip from ${host} went to ${$("#nb").selectedOptions[0] ? $("#nb").selectedOptions[0].textContent.replace(" (open)", "") : r.notebook}${r.topic ? " · " + r.topic : ""} — change it if this one is different.`;
+}
+
+const C = { page: "", selection: "", meta: {}, scope: "page", got: false };
+
+// ── receive the rendered page from the bookmarklet ──
+function hello(){ if (window.opener && !C.got) { try { window.opener.postMessage("wisewiki-ready", "*"); window.opener.postMessage("llmwiki-ready", "*");   /* bookmarklets made before v0.22 */ } catch (e) {} } }
+const helloT = setInterval(hello, 300); hello();
+window.addEventListener("message", e => {
+  if (C.got || e.source !== window.opener || !e.data || !["wisewiki-clip", "llmwiki-clip"].includes(e.data.type)) return;
+  C.got = true; clearInterval(helloT);
+  receive(e.data);
+});
+setTimeout(() => {
+  if (C.got) return;
+  clearInterval(helloT);
+  $("#st").textContent = "no page content received";
+  const f = $("#fallback"); f.style.display = "block";
+  f.innerHTML = window.opener
+    ? "<b>This site blocked the clipper from sending its content.</b> Click <b>Fetch URL instead</b> to let the server download it, or save the page as PDF and use Ingest."
+    : "<b>Paste a URL</b> and click <b>Fetch URL instead</b>, or drag the <b>Clip to WiseWiki</b> bookmarklet from the wiki's ✂ Clipper menu to your bookmarks bar and click it on any page.";
+  if (!$("#url").value) $("#url").focus();
+}, 2500);
+
+function receive(d){
+  const doc = new DOMParser().parseFromString(d.html || "", "text/html");
+  const base = doc.createElement("base"); base.href = d.url; doc.head && doc.head.prepend(base);
+  const m = sel => { const el = doc.querySelector(sel); return el ? (el.getAttribute("content") || el.textContent || "").trim() : ""; };
+  C.meta = {
+    author: m('meta[name="author"]') || m('meta[property="article:author"]') || m('[rel="author"]'),
+    published: m('meta[property="article:published_time"]') || m('meta[name="date"]') || (doc.querySelector("time[datetime]") || {getAttribute(){return ""}}).getAttribute("datetime"),
+    description: m('meta[property="og:description"]') || m('meta[name="description"]'),
+  };
+  $("#title").value = m('meta[property="og:title"]') || d.title || $("#title").value;
+  $("#url").value = m('link[rel="canonical"]') ? new URL(m('link[rel="canonical"]') || doc.querySelector('link[rel="canonical"]').getAttribute("href"), d.url).href : d.url;
+  C.page = toMarkdown(pickMain(doc), d.url);
+  if (d.selection) {
+    const sd = new DOMParser().parseFromString("<div>" + d.selection + "</div>", "text/html");
+    C.selection = toMarkdown(sd.body, d.url);
+  }
+  setScope(C.selection ? "selection" : "page");
+  applySite();
+  $("#st").textContent = "page captured ✓";
+}
+
+// ── readability-lite: find the main content ──
+const JUNK = /(^|[\s_-])(comment|share|social|promo|related|newsletter|cookie|consent|banner|subscribe|sidebar|advert|ads?|sponsor|popup|modal|breadcrumb|footer|header|nav|menu|toolbar|signup|paywall)([\s_-]|$)/i;
+function pickMain(doc){
+  doc.querySelectorAll("script,style,noscript,iframe,svg,canvas,form,button,input,select,template,nav,footer,aside,[hidden],[aria-hidden=true],[role=navigation],[role=banner],[role=contentinfo]").forEach(n => n.remove());
+  doc.querySelectorAll("[class],[id]").forEach(n => { const k = (n.className && n.className.baseVal === undefined ? n.className : "") + " " + n.id; if (JUNK.test(k) && n.textContent.length < 3000 && n.tagName !== "BODY" && n.tagName !== "ARTICLE" && n.tagName !== "MAIN") n.remove(); });
+  const cands = [...doc.querySelectorAll("article,main,[role=main],.post,.entry-content,.article,.content,#content")];
+  let best = null, bestLen = 0;
+  for (const c of cands) { const l = (c.innerText || c.textContent || "").length; if (l > bestLen) { best = c; bestLen = l; } }
+  if (best && bestLen > 400) return best;
+  // fall back: the element with the most paragraph text
+  const score = new Map();
+  doc.querySelectorAll("p").forEach(p => { const par = p.parentElement; if (!par) return; score.set(par, (score.get(par) || 0) + p.textContent.length); });
+  let top = null, ts = 0; score.forEach((v, k) => { if (v > ts) { ts = v; top = k; } });
+  return ts > 400 ? top : doc.body;
+}
+
+// ── HTML → Markdown ──
+function toMarkdown(root, baseUrl){
+  const abs = u => { try { return new URL(u, baseUrl).href; } catch (e) { return u; } };
+  const clean = t => t.replace(/\s+/g, " ");
+  function inl(node){
+    let out = "";
+    for (const n of node.childNodes) {
+      if (n.nodeType === 3) { out += clean(n.textContent); continue; }
+      if (n.nodeType !== 1) continue;
+      const t = n.tagName;
+      if (t === "BR") out += "  \n";
+      else if (t === "A") { const txt = inl(n).trim(); const h = n.getAttribute("href"); out += (h && !h.startsWith("javascript:") && txt) ? (h.startsWith("#") ? txt : `[${txt}](${abs(h)})`) : txt; }
+      else if (t === "STRONG" || t === "B") { const x = inl(n).trim(); out += x ? `**${x}**` : ""; }
+      else if (t === "EM" || t === "I") { const x = inl(n).trim(); out += x ? `*${x}*` : ""; }
+      else if (t === "CODE" || t === "KBD" || t === "SAMP") out += "`" + n.textContent.replace(/`/g, "'") + "`";
+      else if (t === "IMG") { const src = n.getAttribute("src") || n.getAttribute("data-src"); if (src && !src.startsWith("data:")) out += `![${clean(n.getAttribute("alt") || "")}](${abs(src)})`; }
+      else if (t === "DEL" || t === "S") out += `~~${inl(n)}~~`;
+      else if (t === "MARK") out += `==${inl(n)}==`;
+      else if (t === "SUP") out += "^" + inl(n);
+      else if (/^(P|DIV|SECTION|UL|OL|TABLE|PRE|BLOCKQUOTE|H[1-6]|FIGURE|LI)$/.test(t)) out += " " + block(n).trim() + " ";
+      else out += inl(n);
+    }
+    return out;
+  }
+  function list(n, depth){
+    const ordered = n.tagName === "OL"; let i = parseInt(n.getAttribute("start") || "1"); let out = "";
+    for (const li of n.children) {
+      if (li.tagName !== "LI") continue;
+      const nested = [...li.children].filter(c => c.tagName === "UL" || c.tagName === "OL");
+      nested.forEach(c => c.remove());
+      const cb = li.querySelector('input[type=checkbox]');
+      const text = inl(li).trim();
+      out += "  ".repeat(depth) + (ordered ? `${i++}. ` : "- ") + (cb ? (cb.checked ? "[x] " : "[ ] ") : "") + text + "\n";
+      nested.forEach(c => out += list(c, depth + 1));
+    }
+    return out;
+  }
+  function table(n){
+    const rows = [...n.querySelectorAll("tr")].map(r => [...r.children].map(c => inl(c).trim().replace(/\|/g, "\\|")));
+    if (!rows.length) return "";
+    const w = Math.max(...rows.map(r => r.length));
+    const pad = r => { while (r.length < w) r.push(""); return "| " + r.join(" | ") + " |"; };
+    return [pad(rows[0]), "|" + " --- |".repeat(w), ...rows.slice(1).map(pad)].join("\n") + "\n\n";
+  }
+  function block(node){
+    let out = "";
+    for (const n of node.childNodes) {
+      if (n.nodeType === 3) { const t = clean(n.textContent); if (t.trim()) out += t; continue; }
+      if (n.nodeType !== 1) continue;
+      const t = n.tagName;
+      if (/^H[1-6]$/.test(t)) { const x = inl(n).trim(); if (x) out += `\n\n${"#".repeat(+t[1])} ${x}\n\n`; }
+      else if (t === "P") { const x = inl(n).trim(); if (x) out += `\n\n${x}\n\n`; }
+      else if (t === "UL" || t === "OL") out += "\n\n" + list(n, 0) + "\n";
+      else if (t === "PRE") { const code = n.textContent.replace(/\n+$/, ""); const lang = ((n.querySelector("code") || n).className.match(/language-([\w+-]+)/) || [])[1] || ""; out += "\n\n```" + lang + "\n" + code + "\n```\n\n"; }
+      else if (t === "BLOCKQUOTE") out += "\n\n" + block(n).trim().split("\n").map(l => "> " + l).join("\n") + "\n\n";
+      else if (t === "TABLE") out += "\n\n" + table(n);
+      else if (t === "HR") out += "\n\n---\n\n";
+      else if (t === "BR") out += "\n";
+      else if (t === "FIGCAPTION") { const x = inl(n).trim(); if (x) out += `\n*${x}*\n\n`; }
+      else if (t === "IMG" || t === "A" || t === "STRONG" || t === "B" || t === "EM" || t === "I" || t === "CODE" || t === "SPAN") out += inl({childNodes: [n]});
+      else out += block(n);
+    }
+    return out;
+  }
+  return block(root).replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+
+// ── UI ──
+function setScope(sc){
+  if (sc === "selection" && !C.selection) sc = "page";
+  C.scope = sc;
+  document.querySelectorAll("#scope button").forEach(b => { b.classList.toggle("on", b.dataset.s === sc); if (b.dataset.s === "selection") b.disabled = !C.selection; });
+  $("#md").value = sc === "selection" ? C.selection : C.page;
+  stats();
+}
+function stats(){ const t = $("#md").value; $("#stats").textContent = `${t.split(/\s+/).filter(Boolean).length.toLocaleString()} words`; }
+document.querySelectorAll("#scope button").forEach(b => b.onclick = () => setScope(b.dataset.s));
+$("#md").addEventListener("input", stats);
+document.querySelector('#scope button[data-s="selection"]').disabled = true;
+
+function rememberTopic(){
+  try {
+    localStorage.setItem("wisewiki-last-topic", $("#topic").value.trim());
+    if ($("#nb").value) localStorage.setItem("wisewiki-last-notebook", $("#nb").value);
+    let host = ""; try { host = new URL($("#url").value).hostname.replace(/^www\./, ""); } catch (e) {}
+    if (host) { SITE.rules[host] = {notebook: $("#nb").value, topic: $("#topic").value.trim()}; localStorage.setItem("wisewiki-clip-sites", JSON.stringify(SITE.rules)); }
+  } catch (e) {}
+}
+function logLine(s){ const l = $("#log"); l.style.display = "block"; l.textContent = s; l.scrollTop = l.scrollHeight; }
+async function poll(job, path){
+  const j = await fetch("/api/job?id=" + encodeURIComponent(job)).then(r => r.json()).catch(() => null);
+  if (!j) return setTimeout(() => poll(job, path), 1500);
+  logLine(j.log.join("\n") + (j.status === "running" ? "\n…" : ""));
+  if (j.status === "running") return setTimeout(() => poll(job, path), 900);
+  const res = (j.result || [])[0];
+  done(j.status === "done" ? "Added to the knowledge base ✓" : "Saved, but the LLM step failed (see log). It will be retried by Ingest.", res ? res.source : null, path);
+}
+let CLIP_NB = "";
+function done(msg, page, path){
+  $("#st").textContent = msg;
+  const target = page ? "/#/" : "/#/" + encodeURIComponent(path);
+  const f = $("#fallback"); f.style.display = "block";
+  f.innerHTML = `<b>${msg}</b><br><a href="#" id="openwiki">Open in the wiki →</a>`;
+  $("#openwiki").onclick = async e => {
+    e.preventDefault();
+    const nbq = CLIP_NB ? "/?notebook=" + encodeURIComponent(CLIP_NB) : "/";
+    let href = nbq + "#/" + encodeURIComponent(path);
+    if (page && !CLIP_NB) { const tree = await fetch("/api/tree").then(r => r.json()); const it = tree.items.find(i => i.path.endsWith("/" + page + ".md")); if (it) href = "/#/" + encodeURIComponent(it.path); }
+    else if (page) href = nbq + "#/" + encodeURIComponent("wiki/sources/" + page + ".md");
+    window.open(href, "wisewiki");
+  };
+  $("#save").disabled = true;
+}
+$("#save").onclick = async () => {
+  const md = $("#md").value.trim();
+  if (!md) return logLine("Nothing to save — the content box is empty. Try \"Fetch URL instead\".");
+  $("#save").disabled = true; rememberTopic();
+  const body = { title: $("#title").value, url: $("#url").value, markdown: md, topic: $("#topic").value.trim(), notes: $("#notes").value,
+    tags: $("#tags").value.split(",").map(s => s.trim()).filter(Boolean), selection: C.scope === "selection", ingest: $("#ingest").checked, provider: $("#prov").value,
+    notebook: $("#nb").value || undefined, ...C.meta };
+  const r = await fetch("/api/clip", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)}).then(r => r.json()).catch(e => ({error: String(e)}));
+  if (r.error) { $("#save").disabled = false; return logLine("✗ " + r.error); }
+  const nbOpt = $("#nb").selectedOptions[0];
+  CLIP_NB = nbOpt && !/\(open\)$/.test(nbOpt.textContent) ? $("#nb").value : "";
+  if (r.updated) logLine("This page was clipped before in this notebook — updating that snapshot instead of adding a copy.");
+  if (r.job) { $("#st").textContent = (r.updated ? "updated" : "saved") + " — compiling into the wiki…"; poll(r.job, r.path); }
+  else done((r.updated ? "Updated the existing clip" : "Saved to raw/") + " ✓ (not ingested yet)", null, r.path);
+};
+$("#fetch").onclick = async () => {
+  const url = $("#url").value.trim();
+  if (!/^https?:\/\//.test(url)) return logLine("Enter an http(s) URL first.");
+  $("#fetch").disabled = $("#save").disabled = true; rememberTopic();
+  const r = await fetch("/api/ingest", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({urls: [url], topic: $("#topic").value.trim(), provider: $("#prov").value, notebook: $("#nb").value || undefined})}).then(r => r.json());
+  $("#st").textContent = "fetching and compiling…"; poll(r.job, "");
+};
+</script>
+</body>
+</html>

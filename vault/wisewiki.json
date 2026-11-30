@@ -1,0 +1,48 @@
+{
+  "backend": "ollama",
+  "base_url": "http://localhost:11434",
+  "model": "llama3.1:8b",
+  "num_ctx": 16384,
+  "temperature": 0.2,
+  "max_source_chars": 24000,
+  "max_pages_per_ingest": 8,
+  "max_query_pages": 6,
+  "providers": {
+    "claude": {
+      "model": "claude-sonnet-5-5"
+    },
+    "openai": {
+      "model": "gpt-6.2-sol"
+    },
+    "grok": {
+      "model": "grok-4.7"
+    }
+  },
+  "routing": {
+    "condense": "local",
+    "plan": "local",
+    "write": "local",
+    "source": "local",
+    "relate": "local",
+    "select": "local",
+    "answer": "local",
+    "lint": "local"
+  },
+  "private_topics": [],
+  "fallback_to_local": true,
+  "profile": "custom",
+  "cloud_provider": "claude",
+  "max_cloud_usd_per_run": 0,
+  "relations": "auto",
+  "relation_types": {
+    "extends": "builds on, expands or refines the other page",
+    "supports": "gives evidence or arguments for the other page",
+    "contradicts": "conflicts with a claim on the other page",
+    "uses": "uses the other as a method, tool, dependency or mechanism",
+    "part_of": "is a component, section or sub-part of the other",
+    "defines": "explicitly defines the other",
+    "evaluates": "assesses, benchmarks, reviews or critiques the other",
+    "supersedes": "replaces or makes the other (partly) obsolete",
+    "mentions": "names the other without it being central"
+  }
+}

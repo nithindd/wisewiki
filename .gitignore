@@ -1,0 +1,26 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.obsidian/
+.venv/
+# Keep your personal knowledge base out of the public repo:
+# uncomment these lines once you start adding your own sources.
+# vault/raw/*
+# vault/wiki/*
+# !vault/**/.gitkeep
+
+# API keys for cloud LLMs
+vault/.secrets.json
+.secrets.json
+.env
+
+# local usage ledger
+vault/.wisewiki/
+
+# your notebooks (personal knowledge — keep out of the public repo)
+notebooks/
+notebooks.json
+.trash/
+.secrets.json
+.wisewiki/

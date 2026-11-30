@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 852" width="1060" height="852">
+
+<defs>
+ <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2e2a8f"/><stop offset=".55" stop-color="#4f46e5"/><stop offset="1" stop-color="#9333ea"/></linearGradient>
+ <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0369a1"/><stop offset=".5" stop-color="#0891b2"/><stop offset="1" stop-color="#14b8a6"/></linearGradient>
+ <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#15803d"/><stop offset=".5" stop-color="#22a35a"/><stop offset="1" stop-color="#84cc16"/></linearGradient>
+ <linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ea580c"/><stop offset=".55" stop-color="#f97316"/><stop offset="1" stop-color="#facc15"/></linearGradient>
+ <linearGradient id="g5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0f2fe"/><stop offset="1" stop-color="#ede9fe"/></linearGradient>
+ <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="inner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7ed"/><stop offset="1" stop-color="#ffedd5"/></linearGradient>
+ <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000" flood-opacity=".18"/></filter>
+ <filter id="sh2" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#1e1b4b" flood-opacity=".22"/></filter>
+<marker id="ah7c3aed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker><marker id="ah0ea5e9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0ea5e9"/></marker><marker id="ahdb2777" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#db2777"/></marker><marker id="ahffffff" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffffff"/></marker><marker id="ah64748b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+ <style>
+  text{font-family:Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .bandt{font-size:19px;font-weight:700;fill:#fff;letter-spacing:.2px}
+  .ct{font-size:13.5px;font-weight:600;fill:#fff}
+  .cs{font-size:11px;fill:#fff;fill-opacity:.85}
+  .dt{font-size:13px;font-weight:600;fill:#1f2937}
+  .ds{font-size:11px;fill:#475569}
+  .title{font-size:24px;font-weight:800;fill:#1e1b4b}
+  .subt{font-size:13px;fill:#475569}
+  .lbl{font-size:11px;font-weight:600;fill:#475569}
+ </style>
+</defs>
+<rect width="1060" height="852" rx="22" fill="#f8fafc"/>
+<text x="28" y="44" class="title">WiseWiki · architecture</text>
+<text x="28" y="66" class="subt">One local Python process. Markdown on disk. Models chosen per step. Only dashed paths leave your machine.</text>
+<rect x="24" y="86" width="656" height="150" rx="18" fill="url(#g1)"/>
+<rect x="24" y="86" width="656" height="150" rx="18" fill="url(#gloss)"/>
+<text x="44" y="116" class="bandt">Interfaces</text>
+<rect x="42" y="130" width="148" height="92" rx="12" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.2" filter="url(#sh)"/>
+<g transform="translate(101.0,142) scale(1.07)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="11"/><path d="M3 14h22M14 3c4 4 4 18 0 22M14 3c-4 4-4 18 0 22"/></g>
+<text x="116.0" y="192" class="ct" text-anchor="middle">Wiki viewer</text>
+<text x="116.0" y="210" class="cs" text-anchor="middle">tree · graph · ask</text>
+<rect x="202" y="130" width="148" height="92" rx="12" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.2" filter="url(#sh)"/>
+<g transform="translate(261.0,142) scale(1.07)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="21" r="4"/><circle cx="21" cy="21" r="4"/><path d="M9.5 18 22 4M18.5 18 6 4"/></g>
+<text x="276.0" y="192" class="ct" text-anchor="middle">Clip window</text>
+<text x="276.0" y="210" class="cs" text-anchor="middle">page → markdown</text>
+<rect x="362" y="130" width="148" height="92" rx="12" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.2" filter="url(#sh)"/>
+<g transform="translate(421.0,142) scale(1.07)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h14v22l-7-5-7 5z"/><path d="M11 9h6"/></g>
+<text x="436.0" y="192" class="ct" text-anchor="middle">Bookmarklet</text>
+<text x="436.0" y="210" class="cs" text-anchor="middle">on any web page</text>
+<rect x="522" y="130" width="148" height="92" rx="12" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.2" filter="url(#sh)"/>
+<g transform="translate(581.0,142) scale(1.07)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="24" height="20" rx="3"/><path d="M7 11l4 3-4 3M14 18h7"/></g>
+<text x="596.0" y="192" class="ct" text-anchor="middle">CLI</text>
+<text x="596.0" y="210" class="cs" text-anchor="middle">every command</text>
+<rect x="24" y="258" width="656" height="150" rx="18" fill="url(#g2)"/>
+<rect x="24" y="258" width="656" height="150" rx="18" fill="url(#gloss)"/>
+<text x="44" y="288" class="bandt">Operations  ·  HTTP API on 127.0.0.1:8787</text>
+<rect x="42" y="302" width="116" height="92" rx="12" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.2" filter="url(#sh)"/>
+<g transform="translate(85.0,314) scale(1.07)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h11l6 6v18H6z"/><path d="M17 2v6h6M14.5 12v9M10 16.5h9"/></g>
+<text x="100.0" y="364" class="ct" text-anchor="middle">Ingest</text>
+<text x="100.0" y="382" class="cs" text-anchor="middle">compile a source</text>
+<rect x="170" y="302" width="116" height="92" rx="12" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.2" filter="url(#sh)"/>
+<g transform="translate(213.0,314) scale(1.07)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h22v14H11l-6 5v-5H3z"/><path d="M8 10h12M8 14h8"/></g>
+<text x="228.0" y="364" class="ct" text-anchor="middle">Ask</text>
+<text x="228.0" y="382" class="cs" text-anchor="middle">cited answers</text>
+<rect x="298" y="302" width="116" height="92" rx="12" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.2" filter="url(#sh)"/>
+<g transform="translate(341.0,314) scale(1.07)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="22" height="22" rx="5"/><path d="M8 14l4 4 8-9"/></g>
+<text x="356.0" y="364" class="ct" text-anchor="middle">Lint</text>
+<text x="356.0" y="382" class="cs" text-anchor="middle">health check</text>
+<rect x="426" y="302" width="116" height="92" rx="12" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.2" filter="url(#sh)"/>
+<g transform="translate(469.0,314) scale(1.07)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="11"/><path d="M14 8v11M9.5 14.5 14 19l4.5-4.5"/></g>
+<text x="484.0" y="364" class="ct" text-anchor="middle">Web capture</text>
+<text x="484.0" y="382" class="cs" text-anchor="middle">clip · fetch URL</text>
+<rect x="554" y="302" width="116" height="92" rx="12" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.2" filter="url(#sh)"/>
+<g transform="translate(597.0,314) scale(1.07)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h11l11 11-11 11L3 14z"/><circle cx="9" cy="9" r="2"/></g>
+<text x="612.0" y="364" class="ct" text-anchor="middle">Topic tools</text>
+<text x="612.0" y="382" class="cs" text-anchor="middle">move · trash</text>
+<rect x="24" y="430" width="656" height="150" rx="18" fill="url(#g3)"/>
+<rect x="24" y="430" width="656" height="150" rx="18" fill="url(#gloss)"/>
+<text x="44" y="460" class="bandt">Engine core</text>
+<rect x="42" y="474" width="116" height="92" rx="12" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.2" filter="url(#sh)"/>
+<g transform="translate(85.0,486) scale(1.07)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="11" r="4"/><path d="M10 3v3M10 16v3M2 11h3M15 11h3M4.5 5.5l2 2M13.5 14.5l2 2M4.5 16.5l2-2M13.5 7.5l2-2"/><circle cx="20" cy="20" r="3"/><path d="M20 15v2M20 23v2M15 20h2M23 20h2"/></g>
+<text x="100.0" y="536" class="ct" text-anchor="middle">Job runner</text>
+<text x="100.0" y="554" class="cs" text-anchor="middle">threads · lock</text>
+<rect x="170" y="474" width="116" height="92" rx="12" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.2" filter="url(#sh)"/>
+<g transform="translate(213.0,486) scale(1.07)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V4h4M21 4h4v4M25 20v4h-4M7 24H3v-4"/><path d="M8 11h12M8 15h12M8 19h8"/></g>
+<text x="228.0" y="536" class="ct" text-anchor="middle">Readers + OCR</text>
+<text x="228.0" y="554" class="cs" text-anchor="middle">pptx xlsx epub pdf</text>
+<rect x="298" y="474" width="116" height="92" rx="12" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.2" filter="url(#sh)"/>
+<g transform="translate(341.0,486) scale(1.07)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M18 18l7 7"/></g>
+<text x="356.0" y="536" class="ct" text-anchor="middle">Search index</text>
+<text x="356.0" y="554" class="cs" text-anchor="middle">SQLite FTS5 · BM25</text>
+<rect x="426" y="474" width="116" height="92" rx="12" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.75" stroke-width="2" filter="url(#sh)"/>
+<g transform="translate(469.0,486) scale(1.07)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h17M17 5l4 4-4 4M24 19H7M11 15l-4 4 4 4"/></g>
+<text x="484.0" y="536" class="ct" text-anchor="middle">Router + meter</text>
+<text x="484.0" y="554" class="cs" text-anchor="middle">model per step · $</text>
+<rect x="554" y="474" width="116" height="92" rx="12" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.2" filter="url(#sh)"/>
+<g transform="translate(597.0,486) scale(1.07)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="14" height="14" rx="2"/><path d="M11 3v4M17 3v4M11 21v4M17 21v4M3 11h4M3 17h4M21 11h4M21 17h4"/></g>
+<text x="612.0" y="536" class="ct" text-anchor="middle">LLM client</text>
+<text x="612.0" y="554" class="cs" text-anchor="middle">3 API formats</text>
+<rect x="24" y="602" width="656" height="236" rx="18" fill="url(#g4)"/>
+<rect x="24" y="602" width="656" height="236" rx="18" fill="url(#gloss)"/>
+<text x="44" y="632" class="bandt">Notebook on disk</text>
+<rect x="42" y="646" width="620" height="172" rx="14" fill="url(#inner)" stroke="#fdba74" filter="url(#sh)"/>
+<rect x="42" y="646" width="620" height="38" rx="14" fill="#fed7aa"/><rect x="42" y="670" width="620" height="14" fill="#fed7aa"/>
+<g transform="translate(56,652) scale(0.9)" fill="none" stroke="#9a3412" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h8l3 3h11v14H3z"/></g>
+<text x="88" y="671" class="dt">One folder per domain — plain markdown, opens in Obsidian</text>
+<rect x="56" y="698" width="140" height="104" rx="10" fill="#fff" stroke="#fdba74"/>
+<rect x="56" y="698" width="140" height="22" rx="10" fill="#ffedd5"/><rect x="56" y="710" width="140" height="10" fill="#ffedd5"/>
+<text x="126.0" y="714" class="dt" text-anchor="middle" style="font-size:12px">raw/</text>
+<g transform="translate(111.0,730) scale(1.07)" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h11l6 6v18H6z"/><path d="M17 2v6h6M10 13h9M10 17h9M10 21h6"/></g>
+<text x="126.0" y="786" class="ds" text-anchor="middle">sources, never edited</text>
+<rect x="206" y="698" width="140" height="104" rx="10" fill="#fff" stroke="#fdba74"/>
+<rect x="206" y="698" width="140" height="22" rx="10" fill="#ffedd5"/><rect x="206" y="710" width="140" height="10" fill="#ffedd5"/>
+<text x="276.0" y="714" class="dt" text-anchor="middle" style="font-size:12px">wiki/</text>
+<g transform="translate(261.0,730) scale(1.07)" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c4-2 7-2 10 0v19c-3-2-6-2-10 0zM24 5c-4-2-7-2-10 0v19c3-2 6-2 10 0z"/></g>
+<text x="276.0" y="786" class="ds" text-anchor="middle">pages, hubs, index, log</text>
+<rect x="356" y="698" width="140" height="104" rx="10" fill="#fff" stroke="#fdba74"/>
+<rect x="356" y="698" width="140" height="22" rx="10" fill="#ffedd5"/><rect x="356" y="710" width="140" height="10" fill="#ffedd5"/>
+<text x="426.0" y="714" class="dt" text-anchor="middle" style="font-size:12px">search.db</text>
+<g transform="translate(411.0,730) scale(1.07)" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="14" cy="6" rx="10" ry="4"/><path d="M4 6v16c0 2.2 4.5 4 10 4s10-1.8 10-4V6M4 14c0 2.2 4.5 4 10 4s10-1.8 10-4"/></g>
+<text x="426.0" y="786" class="ds" text-anchor="middle">full-text index</text>
+<rect x="506" y="698" width="142" height="104" rx="10" fill="#fff7ed" stroke="#fb923c" stroke-dasharray="5 4"/>
+<g transform="translate(518,708) scale(0.95)" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2 24 6v8c0 6-4.5 10-10 12C8.5 24 4 20 4 14V6z"/><path d="M10 14l3 3 5-6"/></g>
+<text x="552" y="720" class="dt" style="font-size:12.5px">Shared by every</text>
+<text x="552" y="736" class="dt" style="font-size:12.5px">notebook</text>
+<g transform="translate(520,750) scale(0.7)" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="17" r="5"/><path d="M13 13 24 4M20 8l3 3M17 11l2 2"/></g>
+<text x="546" y="764" class="ds">API keys</text>
+<g transform="translate(520,774) scale(0.7)" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 24h20"/><rect x="6" y="14" width="4" height="8"/><rect x="12" y="9" width="4" height="13"/><rect x="18" y="4" width="4" height="18"/></g>
+<text x="546" y="788" class="ds">usage + budgets</text>
+<rect x="780" y="86" width="256" height="752" rx="18" fill="url(#g5)" stroke="#bae6fd" stroke-width="1.5"/>
+<text x="908.0" y="116" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#1e1b4b">Models &amp; web</text>
+<rect x="796" y="138" width="224" height="130" rx="14" fill="#fff" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="6 4" filter="url(#sh2)"/>
+<g transform="translate(890.0,152) scale(1.3)" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="11"/><path d="M3 14h22M14 3c4 4 4 18 0 22M14 3c-4 4-4 18 0 22"/></g>
+<text x="908.0" y="208" text-anchor="middle" class="dt" style="font-size:14px">Web pages</text>
+<text x="908.0" y="226" text-anchor="middle" class="ds">URL fetch only</text>
+<rect x="874.0" y="242" width="68" height="18" rx="9" fill="#0284c7" fill-opacity=".14"/><text x="908.0" y="255" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#0284c7">opt-in</text>
+<rect x="796" y="378" width="224" height="150" rx="14" fill="#fff" stroke="#7c3aed" stroke-width="1.6" filter="url(#sh2)"/>
+<g transform="translate(890.0,392) scale(1.3)" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4a4 4 0 0 0-4 4 4 4 0 0 0-3 6 4 4 0 0 0 3 6 4 4 0 0 0 4 4h1V4z"/><path d="M17 4a4 4 0 0 1 4 4 4 4 0 0 1 3 6 4 4 0 0 1-3 6 4 4 0 0 1-4 4h-1V4z"/></g>
+<text x="908.0" y="448" text-anchor="middle" class="dt" style="font-size:14px">Local LLM</text>
+<text x="908.0" y="466" text-anchor="middle" class="ds">Ollama · LM Studio</text>
+<text x="908.0" y="481" text-anchor="middle" class="ds">llama.cpp · vLLM · Jan</text>
+<rect x="874.0" y="502" width="68" height="18" rx="9" fill="#7c3aed" fill-opacity=".14"/><text x="908.0" y="515" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#7c3aed">default</text>
+<rect x="796" y="580" width="224" height="160" rx="14" fill="#fff" stroke="#db2777" stroke-width="1.6" stroke-dasharray="6 4" filter="url(#sh2)"/>
+<g transform="translate(890.0,594) scale(1.3)" fill="none" stroke="#db2777" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h13a5 5 0 0 0 .6-10A7 7 0 0 0 8.3 11 5.5 5.5 0 0 0 8 22z"/></g>
+<text x="908.0" y="650" text-anchor="middle" class="dt" style="font-size:14px">Cloud LLM</text>
+<text x="908.0" y="668" text-anchor="middle" class="ds">Claude · OpenAI · Grok</text>
+<text x="908.0" y="683" text-anchor="middle" class="ds">Gemini · Mistral · …</text>
+<rect x="874.0" y="714" width="68" height="18" rx="9" fill="#db2777" fill-opacity=".14"/><text x="908.0" y="727" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#db2777">opt-in</text>
+<path d="M174 236V255" fill="none" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#ah7c3aed)"/>
+<path d="M174 408V427" fill="none" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#ah7c3aed)"/>
+<path d="M174 580V599" fill="none" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#ah7c3aed)"/>
+<path d="M494 236V255" fill="none" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#ah7c3aed)"/>
+<path d="M494 408V427" fill="none" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#ah7c3aed)"/>
+<path d="M494 580V599" fill="none" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#ah7c3aed)"/>
+<path d="M680 506H794" fill="none" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#ah7c3aed)"/>
+<path d="M680 542H770V610H794" fill="none" stroke="#db2777" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#ahdb2777)"/>
+<path d="M680 318H770V203H794" fill="none" stroke="#0ea5e9" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#ah0ea5e9)"/>
+<text x="692" y="498" class="lbl" style="fill:#6d28d9">local call</text>
+<text x="692" y="534" class="lbl" style="fill:#be185d">HTTPS, opt-in</text>
+<text x="692" y="310" class="lbl" style="fill:#0369a1">URL fetch</text>
+</svg>
